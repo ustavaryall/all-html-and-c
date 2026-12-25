@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Garima ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #09050d;
+    color: white;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 20% 20%, #9c246655, transparent 40%),
+    radial-gradient(circle at 80% 80%, #d4a04444, transparent 40%);
+    animation: glow 5s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes glow {
+    to { filter: brightness(1.6); }
+}
+
+#animationLayer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card {
+    width: 90%;
+    max-width: 480px;
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid #d6a84b;
+    border-radius: 25px;
+    background: #160d19ed;
+    box-shadow: 0 0 35px #e2a7c555;
+    position: relative;
+    z-index: 2;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 34px;
+    margin: 20px 0;
+    color: #ffd6e8;
+    text-shadow: 0 0 15px #ff69b4;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #f1dce9;
+}
+
+.gold {
+    color: #e9c46a;
+}
+
+.heart {
+    font-size: 65px;
+    animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+button {
+    padding: 14px 27px;
+    margin: 12px 5px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary {
+    background: linear-gradient(45deg,#d4a044,#ffe29a);
+    color: #190b15;
+    box-shadow: 0 0 20px #d4a04466;
+}
+
+.secondary {
+    background: #4a263b;
+    color: white;
+    border: 1px solid #e9a5c5;
+}
+
+.hidden {
+    display: none;
+}
+
+#no {
+    position: relative;
+    transition: left 1s ease, top 1s ease;
+}
+
+.love {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.petal {
+    position: absolute;
+    top: -50px;
+    animation: petalFall 8s linear forwards;
+}
+
+@keyframes petalFall {
+    to {
+        transform: translate(60px,110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.sparkle {
+    position: absolute;
+    color: #ffe6a3;
+    animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+    50% {
+        opacity: 0.2;
+        transform: scale(1.7);
+    }
+}
+
+#celebration h1 {
+    text-shadow: 0 0 20px #ff69b4;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="animationLayer"></div>
+
+<!-- FIRST SCREEN -->
+<div class="card" id="screen1">
+
+    <div class="heart">💌</div>
+    <p class="gold">A SPECIAL MESSAGE FOR</p>
+    <h1>GARIMA</h1>
+
+    <p>
+        Someone has something special
+        to tell you...
+        <br><br>
+        This little website was created
+        just for you.
+    </p>
+
+    <button class="primary" onclick="nextScreen(2)">
+        OPEN YOUR SURPRISE ✨
+    </button>
+
+</div>
+
+<!-- SECOND SCREEN -->
+<div class="card hidden" id="screen2">
+
+    <div class="heart">🌹</div>
+    <h1>Hey Garima...</h1>
+
+    <p>
+        I don't know how to explain this,
+        but you have become someone
+        really special to me.
+        <br><br>
+        Your smile can make an ordinary
+        day feel extraordinary.
+    </p>
+
+    <button class="primary" onclick="nextScreen(3)">
+        AND THEN? ❤️
+    </button>
+
+</div>
+
+<!-- THIRD SCREEN -->
+<div class="card hidden" id="screen3">
+
+    <div class="heart">🥹</div>
+    <h1>One Little Secret...</h1>
+
+    <p>
+        I've been thinking about
+        telling you something.
+        <br><br>
+        Maybe today is the perfect day
+        to finally say it.
+        <br><br>
+        Are you ready?
+    </p>
+
+    <button class="primary" onclick="nextScreen(4)">
+        TELL ME! 💗
+    </button>
+
+</div>
+
+<!-- PROPOSAL SCREEN -->
+<div class="card hidden" id="screen4">
+
+    <div class="heart">❤️</div>
+
+    <p class="gold">THE MOMENT HAS ARRIVED</p>
+
+    <h1>Garima,</h1>
+
+    <p>
+        I don't want to make a thousand promises.
+        <br><br>
+        I just want a chance to make
+        beautiful memories with you.
+    </p>
+
+    <h1>Will You Be Mine? 💍</h1>
+
+    <button class="primary" onclick="sayYes()">
+        YES! ❤️
+    </button>
+
+    <button class="secondary" id="no" onclick="sayNo()">
+        NO 🙈
+    </button>
+
+    <p class="gold">
+        Whatever your answer, I'll respect it.
+    </p>
+
+</div>
+
+<!-- YES SCREEN -->
+<div class="card hidden" id="celebration">
+
+    <div class="heart">💖</div>
+
+    <p class="gold">A BEAUTIFUL MOMENT</p>
+
+    <h1>THANK YOU, GARIMA!</h1>
+
+    <p>
+        You made this little surprise
+        unforgettable.
+        <br><br>
+        Here's to new memories,
+        laughter and beautiful moments.
+        <br><br>
+        <span class="gold">Made with ❤️ by Utsav</span>
+    </p>
+
+    <div class="heart">🥰</div>
+
+</div>
+
+<script>
+
+// SCREEN CHANGING
+function nextScreen(number) {
+
+    document.querySelectorAll(".card").forEach(card => {
+        card.classList.add("hidden");
+    });
+
+    document.getElementById("screen" + number)
+    .classList.remove("hidden");
+
+}
+
+// YES BUTTON
+function sayYes() {
+
+    document.querySelectorAll(".card").forEach(card => {
+        card.classList.add("hidden");
+    });
+
+    document.getElementById("celebration")
+    .classList.remove("hidden");
+
+    for(let i = 0; i < 100; i++) {
+        setTimeout(createLove, i * 40);
+    }
+
+}
+const no = document.getElementById("no");
+
+let moving = false;
+
+no.style.position = "fixed";
+no.style.zIndex = "10";
+no.style.transition = "left 0.8s ease, top 0.8s ease";
+
+function moveNo() {
+
+    if (moving) return;
+
+    moving = true;
+
+    const maxX = window.innerWidth - no.offsetWidth - 20;
+    const maxY = window.innerHeight - no.offsetHeight - 20;
+
+    const x = 20 + Math.random() * Math.max(0, maxX - 20);
+    const y = 20 + Math.random() * Math.max(0, maxY - 20);
+
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+
+    setTimeout(() => {
+        moving = false;
+    }, 850);
+}
+
+document.addEventListener("mousemove", function(e) {
+
+    const rect = no.getBoundingClientRect();
+
+    const distance = Math.hypot(
+        e.clientX - (rect.left + rect.width / 2),
+        e.clientY - (rect.top + rect.height / 2)
+    );
+
+    if (distance < 160) {
+        moveNo();
+    }
+
+});
+
+// TOUCH SUPPORT
+no.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNo();
+});
+
+// FLOATING HEARTS
+const layer = document.getElementById("animationLayer");
+
+function createLove() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "love";
+
+    const hearts = ["❤️","💗","💕","💖","💘","💝"];
+
+    heart.innerHTML =
+    hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 30) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    layer.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 11000);
+}
+
+// ROSE PETALS
+function createPetal() {
+
+    const petal = document.createElement("div");
+
+    petal.className = "petal";
+    petal.innerHTML = "🌹";
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+    layer.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 12000);
+}
+
+// GOLDEN SPARKLES
+function createSparkle() {
+
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+    sparkle.innerHTML = "✦";
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+    sparkle.style.fontSize = (10 + Math.random() * 20) + "px";
+
+    layer.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 3000);
+}
+
+// START ANIMATIONS
+setInterval(createLove, 350);
+setInterval(createPetal, 900);
+setInterval(createSparkle, 250);
+
+</script>
+
+</body>
+</html>

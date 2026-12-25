@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Enrollment Form</title>
+</head>
+<body>
+    <header>
+        <h1>Student Enrollment Portal</h1>
+        <p>Welcome to our Student Registration System</p>
+    </header>
+    <hr>
+    <section>
+        <h2>Student Enrollment Form</h2><br>
+        <form action="action_page.php" method="post">
+            Full Name:
+            <input type="text" name="name" placeholder="Enter your name" pattern="[A-Za-z ]+" required><br><br>
+            Email:
+            <input type="email" name="email" placeholder="Enter your email" required><br><br>
+            Date of Birth:
+            <input type="date" name="dob" required><br><br>
+            Age:
+            <input type="number" name="age" min="1" max="100" required><br><br>
+            Gender:
+            <input type="radio" name="gender" value="Male" required>Male
+            <input type="radio" name="gender" value="Female">Female<br><br><br>
+            Course:
+            <select name="course" required><br>
+                <option value="">Select Course</option>
+                <option>CSIT</option>
+                <option>IOE</option>
+                <option>BCA</option>
+                <option>BIT</option>
+            </select><br><br>
+            Contact:
+            <input type="tel" name="contact" pattern="[0-9]{10}" placeholder="10-digit number" required><br><br>
+            Favorite Color:
+            <input type="color" name="color"><br><br>
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+        </form>
+    </section>
+    <hr>  
+    <section>
+        <h2>About HTML5</h2>
+        <article>
+            <h3>Introduction</h3>
+            <p>HTML5 is used to create and structure web pages.</p>
+        </article>
+        <footer>
+            <hr>
+            <p>Copyright &copy; 2026 Student Portal</p>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CSS Positioning Demo</title>
+<style>
+    
+body {
+font-family: Arial, sans-serif;
+margin: 0;
+padding: 0;
+}
+/* Common box style */
+.box {
+width: 120px;
+height: 120px;
+color: white;
+padding: 10px;
+margin: 10px;
+}
+/* 1. Static */
+.static-box {
+background-color: steelblue;
+position: static;
+}
+/* 2. Relative */
+.relative-box {
+background-color: seagreen;
+position: relative;
+top: 20px;
+left: 30px;
+}
+/* 3. Absolute */
+.container {
+position: relative;
+height: 200px;
+background-color: #f0f0f0;
+margin: 20px;
+}
+.absolute-box {
+background-color: tomato;
+position: absolute;
+top: 20px;
+left: 50px;
+}
+/* 4. Fixed */
+.fixed-box {
+background-color: purple;
+position: fixed;
+bottom: 10px;
+right: 10px;
+}
+/* 5. Sticky */
+.sticky-box {
+background-color: darkorange;
+position: sticky;
+top: 0;
+padding: 15px;
+}
+</style>
+</head>
+<body>
+<h2 class="sticky-box">Sticky Header (Scroll to see effect)</h2>
+<h3>1. Static Position</h3>
+<div class="box static-box">Static</div>
+<h3>2. Relative Position</h3>
+<div class="box relative-box">Relative</div>
+<h3>3. Absolute Position</h3>
+<div class="container">
+<div class="box absolute-box">Absolute</div>
+</div>
+<h3>Scroll Down</h3>
+<p>This space is added to enable scrolling.</p>
+<div style="height: 1200px;"></div>
+<div class="box fixed-box">Fixed</div>
+</body>
+</html>

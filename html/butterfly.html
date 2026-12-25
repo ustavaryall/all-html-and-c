@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realistic Pure HTML &amp; CSS Butterfly Couples &amp; Meadow Insects</title>
+  <link rel="stylesheet" href="butterfly.css" />
+</head>
+<body>
+  <!-- Pure CSS Interactive State Controls (Zero JavaScript Required) -->
+  <input class="state-input" type="radio" name="species" id="sp-all" checked />
+  <input class="state-input" type="radio" name="species" id="sp-morpho" />
+  <input class="state-input" type="radio" name="species" id="sp-monarch" />
+  <input class="state-input" type="radio" name="species" id="sp-sakura" />
+  <input class="state-input" type="radio" name="species" id="sp-emerald" />
+
+  <input class="state-input" type="radio" name="mood" id="mood-twilight" checked />
+  <input class="state-input" type="radio" name="mood" id="mood-golden" />
+
+  <input class="state-input" type="radio" name="speed" id="speed-gentle" checked />
+  <input class="state-input" type="radio" name="speed" id="speed-brisk" />
+
+  <input class="state-input" type="checkbox" id="toggle-pause" />
+
+  <main class="scene">
+    <!-- Shared SVG Gradients & Reusable Anatomical Templates -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <!-- Dynamic Single-Species Override Gradient -->
+        <radialGradient id="wing-grad" cx="86%" cy="52%" r="82%">
+          <stop offset="0%"   stop-color="var(--wing-core)" />
+          <stop offset="44%"  stop-color="var(--wing-mid)" />
+          <stop offset="78%"  stop-color="var(--wing-deep)" />
+          <stop offset="100%" stop-color="var(--wing-edge)" />
+        </radialGradient>
+
+        <!-- Dedicated Multi-Color Gradients for All 8 Couples -->
+        <radialGradient id="wing-grad-morpho" cx="86%" cy="52%" r="82%">
+          <stop offset="0%"   stop-color="#3bf2ff" />
+          <stop offset="44%"  stop-color="#0e66ff" />
+          <stop offset="78%"  stop-color="#0b1f6e" />
+          <stop offset="100%" stop-color="#0a0c14" />
+        </radialGradient>
+
+        <radialGradient id="wing-grad-monarch" cx="86%" cy="52%" r="82%">
+          <stop offset="0%"   stop-color="#ffcf56" />
+          <stop offset="44%"  stop-color="#f7720a" />
+          <stop offset="78%"  stop-color="#b83200" />
+          <stop offset="100%" stop-color="#110b08" />
+        </radialGradient>
+
+        <radialGradient id="wing-grad-sakura" cx="86%" cy="52%" r="82%">
+          <stop offset="0%"   stop-color="#ffe6f3" />
+          <stop offset="44%"  stop-color="#f45ca2" />
+          <stop offset="78%"  stop-color="#8c1756" />
+          <stop offset="100%" stop-color="#1d0815" />
+        </radialGradient>
+
+        <radialGradient id="wing-grad-emerald" cx="86%" cy="52%" r="82%">
+          <stop offset="0%"   stop-color="#b2ff8a" />
+          <stop offset="44%"  stop-color="#16b876" />
+          <stop offset="78%"  stop-color="#074438" />
+          <stop offset="100%" stop-color="#07110f" />
+        </radialGradient>
+
+        <radialGradient id="wing-grad-violet" cx="86%" cy="52%" r="82%">
+          <stop offset="0%"   stop-color="#f2b8ff" />
+          <stop offset="44%"  stop-color="#a84dff" />
+          <stop offset="78%"  stop-color="#45127a" />
+          <stop offset="100%" stop-color="#120821" />
+        </radialGradient>
+
+        <radialGradient id="wing-grad-gold" cx="86%" cy="52%" r="82%">
+          <stop offset="0%"   stop-color="#fff8b0" />
+          <stop offset="44%"  stop-color="#ffd026" />
+          <stop offset="78%"  stop-color="#c47200" />
+          <stop offset="100%" stop-color="#1f1404" />
+        </radialGradient>
+
+        <radialGradient id="wing-grad-crimson" cx="86%" cy="52%" r="82%">
+          <stop offset="0%"   stop-color="#ffb8c2" />
+          <stop offset="44%"  stop-color="#e81c3e" />
+          <stop offset="78%"  stop-color="#7a071d" />
+          <stop offset="100%" stop-color="#190509" />
+        </radialGradient>
+
+        <radialGradient id="wing-grad-opal" cx="86%" cy="52%" r="82%">
+          <stop offset="0%"   stop-color="#d8fff8" />
+          <stop offset="44%"  stop-color="#18d6c6" />
+          <stop offset="78%"  stop-color="#08596b" />
+          <stop offset="100%" stop-color="#06181c" />
+        </radialGradient>
+
+        <!-- Structural Iridescence Sheen -->
+        <linearGradient id="iridescent-sheen" x1="15%" y1="10%" x2="85%" y2="85%">
+          <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.7" />
+          <stop offset="35%"  stop-color="#ffffff" stop-opacity="0.08" />
+          <stop offset="68%"  stop-color="#ffffff" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+
+        <!-- Sculpted Body Gradient -->
+        <linearGradient id="body-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="var(--body-color)" />
+          <stop offset="42%"  stop-color="var(--body-highlight)" />
+          <stop offset="100%" stop-color="#07080d" />
+        </linearGradient>
+
+        <!-- Dragonfly Body Gradient -->
+        <linearGradient id="dragonfly-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="#0b3b5c" />
+          <stop offset="50%"  stop-color="#2ee8d6" />
+          <stop offset="100%" stop-color="#0f6b99" />
+        </linearGradient>
+
+        <!-- Anatomical Left Forewing Symbol -->
+        <g id="forewing-art">
+          <path class="wing-fill"
+                d="M 108 86
+                   C 98 54, 62 12, 22 10
+                   C 8 10, 4 22, 10 38
+                   C 14 48, 12 56, 18 66
+                   C 22 73, 22 82, 30 89
+                   C 48 102, 82 102, 108 94 Z" />
+          <path class="wing-sheen"
+                d="M 102 84 C 86 52, 54 22, 24 20 C 16 20, 18 46, 36 74 C 54 90, 84 92, 102 84 Z" />
+          <path class="wing-border"
+                d="M 22 10 C 8 10, 4 22, 10 38 C 14 48, 12 56, 18 66 C 22 73, 22 82, 30 89" />
+          <path class="wing-veins"
+                d="M 106 88 C 82 72, 58 58, 34 44
+                   M 106 88 C 86 64, 64 36, 22 16
+                   M 84 68 C 66 50, 46 34, 14 26
+                   M 72 64 C 52 58, 32 54, 16 54
+                   M 76 74 C 56 74, 38 74, 22 76
+                   M 98 92 C 74 92, 50 92, 32 88
+                   M 66 56 C 60 66, 62 76, 72 82" />
+          <g class="wing-dots">
+            <circle cx="24" cy="18" r="2.6" />
+            <circle cx="17" cy="28" r="2.2" />
+            <circle cx="15" cy="40" r="2.1" />
+            <circle cx="19" cy="52" r="2.0" />
+            <circle cx="23" cy="64" r="1.9" />
+            <circle cx="29" cy="76" r="1.8" />
+            <circle cx="33" cy="24" r="1.7" />
+            <circle cx="27" cy="34" r="1.5" />
+            <circle cx="26" cy="46" r="1.4" />
+          </g>
+        </g>
+
+        <!-- Anatomical Left Hindwing Symbol -->
+        <g id="hindwing-art">
+          <path class="wing-fill"
+                d="M 108 92
+                   C 84 90, 50 92, 30 104
+                   C 18 112, 18 124, 24 134
+                   C 28 142, 30 152, 42 158
+                   C 50 163, 56 172, 64 172
+                   C 76 172, 86 158, 94 142
+                   C 102 126, 106 108, 108 92 Z" />
+          <path class="wing-sheen"
+                d="M 102 98 C 80 98, 52 104, 36 118 C 32 132, 46 150, 66 156 C 84 148, 96 122, 102 98 Z" />
+          <path class="wing-border"
+                d="M 30 104 C 18 112, 18 124, 24 134 C 28 142, 30 152, 42 158 C 50 163, 56 172, 64 172 C 76 172, 86 158, 94 142" />
+          <path class="wing-veins"
+                d="M 106 96 C 82 104, 54 112, 25 122
+                   M 106 98 C 82 114, 58 130, 32 146
+                   M 104 102 C 86 124, 70 144, 54 164
+                   M 102 106 C 92 128, 82 146, 72 164
+                   M 76 108 C 70 120, 74 132, 84 136" />
+          <g class="wing-dots">
+            <circle cx="28" cy="116" r="1.8" />
+            <circle cx="28" cy="129" r="1.9" />
+            <circle cx="35" cy="143" r="1.9" />
+            <circle cx="46" cy="154" r="1.8" />
+            <circle cx="60" cy="164" r="1.8" />
+            <circle cx="75" cy="158" r="1.6" />
+          </g>
+        </g>
+
+        <!-- Sculpted Anatomical Butterfly Body -->
+        <g id="body-art">
+          <path d="M 21 26 C 14 14, 9 8, 5 6" fill="none" stroke="rgba(225,235,255,0.75)" stroke-width="1.4" stroke-linecap="round" />
+          <circle cx="5" cy="6" r="2.1" fill="rgba(225,235,255,0.85)" />
+          <path d="M 27 26 C 34 14, 39 8, 43 6" fill="none" stroke="rgba(225,235,255,0.75)" stroke-width="1.4" stroke-linecap="round" />
+          <circle cx="43" cy="6" r="2.1" fill="rgba(225,235,255,0.85)" />
+
+          <ellipse cx="24" cy="30" rx="5.2" ry="4.5" fill="url(#body-grad)" />
+          <circle cx="19.5" cy="29.5" r="2.2" fill="#0d111a" />
+          <circle cx="28.5" cy="29.5" r="2.2" fill="#0d111a" />
+          <circle cx="19.2" cy="28.8" r="0.7" fill="rgba(255,255,255,0.65)" />
+          <circle cx="28.2" cy="28.8" r="0.7" fill="rgba(255,255,255,0.65)" />
+
+          <ellipse cx="24" cy="46" rx="6.2" ry="13.5" fill="url(#body-grad)" />
+          <circle cx="21.5" cy="40" r="0.9" fill="rgba(255,255,255,0.55)" />
+          <circle cx="26.5" cy="40" r="0.9" fill="rgba(255,255,255,0.55)" />
+
+          <path d="M 19 56 C 18 74, 20 96, 24 108 C 28 96, 30 74, 29 56 Z" fill="url(#body-grad)" />
+          <path d="M 19.5 66 Q 24 68 28.5 66
+                   M 20 75 Q 24 77 28 75
+                   M 20.8 84 Q 24 86 27.2 84
+                   M 21.8 93 Q 24 95 26.2 93"
+                fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        </g>
+
+        <!-- Shimmering Dragonfly Template -->
+        <g id="dragonfly-art">
+          <g class="df-wing">
+            <ellipse cx="44" cy="14" rx="20" ry="4.8" transform="rotate(-14 44 14)" fill="rgba(205, 248, 255, 0.42)" stroke="rgba(235,252,255,0.75)" stroke-width="0.9" />
+            <ellipse cx="38" cy="18" rx="18" ry="4.2" transform="rotate(-28 38 18)" fill="rgba(180, 240, 255, 0.34)" stroke="rgba(220,250,255,0.65)" stroke-width="0.8" />
+            <ellipse cx="44" cy="38" rx="19" ry="4.5" transform="rotate(14 44 38)" fill="rgba(205, 248, 255, 0.36)" stroke="rgba(235,252,255,0.7)" stroke-width="0.8" />
+          </g>
+          <path d="M 10 27 L 42 26" stroke="url(#dragonfly-grad)" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M 15 27 L 17 27 M 22 27 L 24 27 M 29 26.5 L 31 26.5 M 36 26.2 L 38 26.2" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+          <ellipse cx="48" cy="26" rx="7" ry="4.5" fill="url(#dragonfly-grad)" />
+          <circle cx="57" cy="24.2" r="3.2" fill="#13b8a6" stroke="#082433" stroke-width="0.8" />
+          <circle cx="57" cy="27.8" r="3.2" fill="#13b8a6" stroke="#082433" stroke-width="0.8" />
+          <circle cx="58" cy="23.5" r="0.9" fill="#ffffff" opacity="0.7" />
+        </g>
+
+        <!-- Fuzzy Bumblebee Template -->
+        <g id="bee-art">
+          <g class="bee-wing">
+            <ellipse cx="20" cy="10" rx="8.5" ry="4.2" transform="rotate(-24 20 10)" fill="rgba(235, 248, 255, 0.55)" stroke="rgba(255,255,255,0.8)" stroke-width="0.8" />
+            <ellipse cx="26" cy="11" rx="7" ry="3.5" transform="rotate(18 26 11)" fill="rgba(220, 244, 255, 0.45)" stroke="rgba(255,255,255,0.75)" stroke-width="0.7" />
+          </g>
+          <ellipse cx="22" cy="21" rx="11.5" ry="7.6" fill="#ffd233" stroke="#181208" stroke-width="1.2" />
+          <path d="M 15 14.5 Q 17 21 15 27.5 M 21 13.5 Q 23 21 21 28.5 M 27 14.8 Q 29 21 27 27.2"
+                fill="none" stroke="#181208" stroke-width="2.9" stroke-linecap="round" />
+          <circle cx="33" cy="20" r="4.4" fill="#1a140c" />
+          <circle cx="34.5" cy="19" r="1" fill="rgba(255,255,255,0.75)" />
+          <path d="M 36 17 C 39 14, 41 13, 42 14 M 36 18 C 39 17, 41 17, 42 18"
+                fill="none" stroke="#1a140c" stroke-width="1" stroke-linecap="round" />
+        </g>
+
+        <!-- Spotted Ladybug Template -->
+        <g id="ladybug-art">
+          <g class="lb-wing">
+            <ellipse cx="14" cy="9" rx="7.5" ry="3.2" transform="rotate(-26 14 9)" fill="rgba(230, 240, 255, 0.48)" stroke="rgba(255,255,255,0.7)" stroke-width="0.7" />
+            <ellipse cx="21" cy="9" rx="7.5" ry="3.2" transform="rotate(26 21 9)" fill="rgba(230, 240, 255, 0.48)" stroke="rgba(255,255,255,0.7)" stroke-width="0.7" />
+          </g>
+          <ellipse cx="17" cy="18" rx="9" ry="7" fill="#e62238" stroke="#1a0609" stroke-width="1.1" />
+          <path d="M 17 11 L 17 25" stroke="#1a0609" stroke-width="1.2" />
+          <circle cx="13" cy="16" r="1.4" fill="#14080a" />
+          <circle cx="21" cy="16" r="1.4" fill="#14080a" />
+          <circle cx="14" cy="21" r="1.3" fill="#14080a" />
+          <circle cx="20" cy="21" r="1.3" fill="#14080a" />
+          <circle cx="17" cy="11" r="3.4" fill="#14080a" />
+          <circle cx="15.8" cy="10.2" r="0.7" fill="#ffffff" opacity="0.75" />
+          <circle cx="18.2" cy="10.2" r="0.7" fill="#ffffff" opacity="0.75" />
+        </g>
+      </defs>
+    </svg>
+
+    <div class="stars" aria-hidden="true"></div>
+    <div class="light-rays" aria-hidden="true"></div>
+    <div class="celestial-orb" aria-hidden="true"></div>
+
+    <!-- Ambient Drifting Fireflies -->
+    <div aria-hidden="true">
+      <span class="firefly"></span>
+      <span class="firefly"></span>
+      <span class="firefly"></span>
+      <span class="firefly"></span>
+      <span class="firefly"></span>
+      <span class="firefly"></span>
+      <span class="firefly"></span>
+      <span class="firefly"></span>
+      <span class="firefly"></span>
+    </div>
+
+    <header class="header-badge">
+      <h1>Butterfly Couples &amp; Meadow</h1>
+      <p>8 Colorful Pairs &amp; Flying Insects &bull; Pure HTML &amp; CSS 3D</p>
+    </header>
+
+    <!-- 8 Colorful Butterfly Couples (16 Butterflies) + Meadow Insects -->
+    <section class="sky-stage" aria-label="Eight colorful couples of flying butterflies and meadow insects">
+      <!-- Couple 1: Blue Morpho Pair -->
+      <div class="couple-flight couple-morpho">
+        <div class="partner partner-a">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+        <div class="partner partner-b">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Couple 2: Monarch Orange Pair -->
+      <div class="couple-flight couple-monarch">
+        <div class="partner partner-a">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+        <div class="partner partner-b">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Couple 3: Sakura Pink Pair -->
+      <div class="couple-flight couple-sakura">
+        <div class="partner partner-a">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+        <div class="partner partner-b">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Couple 4: Emerald Swallowtail Pair -->
+      <div class="couple-flight couple-emerald">
+        <div class="partner partner-a">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+        <div class="partner partner-b">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Couple 5: Amethyst Violet Pair -->
+      <div class="couple-flight couple-violet">
+        <div class="partner partner-a">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+        <div class="partner partner-b">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Couple 6: Golden Sunburst Yellow Pair -->
+      <div class="couple-flight couple-gold">
+        <div class="partner partner-a">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+        <div class="partner partner-b">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Couple 7: Crimson Ruby Pair -->
+      <div class="couple-flight couple-crimson">
+        <div class="partner partner-a">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+        <div class="partner partner-b">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Couple 8: Opal Turquoise Pair -->
+      <div class="couple-flight couple-opal">
+        <div class="partner partner-a">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+        <div class="partner partner-b">
+          <div class="butterfly">
+            <div class="butterfly-glow"></div>
+            <div class="wing-side left">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+            <svg class="butterfly-body" viewBox="0 0 48 120"><use href="#body-art" /></svg>
+            <div class="wing-side right">
+              <div class="wing-plate hindwing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#hindwing-art" /></svg></div>
+              <div class="wing-plate forewing-plate"><svg class="wing-svg" viewBox="0 0 110 184"><use href="#forewing-art" /></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meadow Insects: 2 Dragonflies, 2 Bumblebees, 2 Flying Ladybugs -->
+      <div class="insect dragonfly-wrap dragonfly-1" aria-hidden="true">
+        <svg viewBox="0 0 70 50" width="100%" height="100%"><use href="#dragonfly-art" /></svg>
+      </div>
+      <div class="insect dragonfly-wrap dragonfly-2" aria-hidden="true">
+        <svg viewBox="0 0 70 50" width="100%" height="100%"><use href="#dragonfly-art" /></svg>
+      </div>
+
+      <div class="insect bee-wrap bee-1" aria-hidden="true">
+        <svg viewBox="0 0 46 34" width="100%" height="100%"><use href="#bee-art" /></svg>
+      </div>
+      <div class="insect bee-wrap bee-2" aria-hidden="true">
+        <svg viewBox="0 0 46 34" width="100%" height="100%"><use href="#bee-art" /></svg>
+      </div>
+
+      <div class="insect ladybug-wrap ladybug-1" aria-hidden="true">
+        <svg viewBox="0 0 34 30" width="100%" height="100%"><use href="#ladybug-art" /></svg>
+      </div>
+      <div class="insect ladybug-wrap ladybug-2" aria-hidden="true">
+        <svg viewBox="0 0 34 30" width="100%" height="100%"><use href="#ladybug-art" /></svg>
+      </div>
+    </section>
+
+    <!-- Layered Meadow Hills & Swaying Grass Silhouettes -->
+    <div class="meadow" aria-hidden="true">
+      <div class="hill hill-far"></div>
+      <div class="hill hill-mid"></div>
+      <div class="hill hill-near"></div>
+      <svg class="foliage-layer" viewBox="0 0 1200 150" preserveAspectRatio="none">
+        <path d="M 0 150 L 0 118 Q 22 72 34 118 Q 52 54 68 118 Q 92 84 106 122
+                 Q 128 46 146 120 Q 172 78 190 124 Q 214 58 232 122 Q 258 88 276 125
+                 Q 304 42 324 122 Q 350 76 372 124 Q 400 62 422 124 Q 452 84 474 126
+                 Q 504 52 528 122 Q 556 78 580 126 Q 608 46 632 122 Q 664 82 688 125
+                 Q 716 56 742 122 Q 772 86 798 126 Q 828 44 854 120 Q 886 78 912 124
+                 Q 944 58 970 122 Q 1002 82 1028 125 Q 1058 48 1084 120 Q 1116 74 1142 122
+                 Q 1170 64 1200 115 L 1200 150 Z" />
+      </svg>
+    </div>
+
+    <!-- Pure-CSS Controls Dock -->
+    <nav class="controls-dock" aria-label="Animation controls">
+      <div class="control-group">
+        <span class="group-label">Colors</span>
+        <label class="pill" for="sp-all"><span class="swatch swatch-all"></span>All Colors</label>
+        <label class="pill" for="sp-morpho"><span class="swatch swatch-morpho"></span>Morpho</label>
+        <label class="pill" for="sp-monarch"><span class="swatch swatch-monarch"></span>Monarch</label>
+        <label class="pill" for="sp-sakura"><span class="swatch swatch-sakura"></span>Sakura</label>
+        <label class="pill" for="sp-emerald"><span class="swatch swatch-emerald"></span>Emerald</label>
+      </div>
+
+      <div class="control-group">
+        <span class="group-label">Sky</span>
+        <label class="pill" for="mood-twilight">Twilight</label>
+        <label class="pill" for="mood-golden">Golden Hour</label>
+      </div>
+
+      <div class="control-group">
+        <span class="group-label">Flight</span>
+        <label class="pill" for="speed-gentle">Gentle</label>
+        <label class="pill" for="speed-brisk">Brisk</label>
+        <label class="pill" for="toggle-pause">
+          <span class="label-pause">Pause</span>
+          <span class="label-play">Play</span>
+        </label>
+      </div>
+    </nav>
+  </main>
+</body>
+</html>

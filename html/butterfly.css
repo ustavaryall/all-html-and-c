@@ -1,0 +1,1011 @@
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Default Override Species: Blue Morpho */
+  --wing-fill: url(#wing-grad);
+  --wing-core: #3bf2ff;
+  --wing-mid: #0e66ff;
+  --wing-deep: #0b1f6e;
+  --wing-edge: #0a0c14;
+  --wing-vein: rgba(7, 12, 28, 0.72);
+  --wing-glow: rgba(30, 195, 255, 0.42);
+  --spot-color: rgba(246, 251, 255, 0.94);
+  --body-color: #161822;
+  --body-highlight: #3a4058;
+
+  /* Default Sky: Twilight Meadow */
+  --sky-top: #070b1e;
+  --sky-mid: #16224e;
+  --sky-low: #384176;
+  --sky-horizon: #8b688d;
+  --orb-color: #fff4d6;
+  --orb-glow: rgba(255, 234, 184, 0.34);
+  --ray-color: rgba(210, 226, 255, 0.08);
+  --hill-far: #1c2246;
+  --hill-mid: #131936;
+  --hill-near: #0a0e22;
+  --foliage-color: #070a19;
+  --particle-color: #ffeaa3;
+
+  /* Animation Speed */
+  --flap-speed: 0.32s;
+  --flight-speed: 15s;
+  --play-state: running;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--sky-top);
+  color: #f8fafc;
+}
+
+.state-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =========================================================
+   2. PURE CSS SPECIES, SKY & PLAYBACK STATE SWITCHES
+   ========================================================= */
+/* Per-couple color styling via inherited CSS variables */
+#sp-all:checked ~ .scene .couple-morpho {
+  --wing-fill: url(#wing-grad-morpho);
+  --wing-edge: #0a0c14;
+  --wing-vein: rgba(7, 12, 28, 0.72);
+  --wing-glow: rgba(30, 195, 255, 0.46);
+}
+
+#sp-all:checked ~ .scene .couple-monarch {
+  --wing-fill: url(#wing-grad-monarch);
+  --wing-edge: #110b08;
+  --wing-vein: rgba(16, 9, 5, 0.92);
+  --wing-glow: rgba(255, 138, 28, 0.46);
+}
+
+#sp-all:checked ~ .scene .couple-sakura {
+  --wing-fill: url(#wing-grad-sakura);
+  --wing-edge: #1d0815;
+  --wing-vein: rgba(45, 10, 28, 0.74);
+  --wing-glow: rgba(255, 118, 188, 0.48);
+}
+
+#sp-all:checked ~ .scene .couple-emerald {
+  --wing-fill: url(#wing-grad-emerald);
+  --wing-edge: #07110f;
+  --wing-vein: rgba(6, 20, 16, 0.82);
+  --wing-glow: rgba(48, 226, 148, 0.46);
+}
+
+#sp-all:checked ~ .scene .couple-violet {
+  --wing-fill: url(#wing-grad-violet);
+  --wing-edge: #120821;
+  --wing-vein: rgba(22, 8, 42, 0.82);
+  --wing-glow: rgba(188, 110, 255, 0.48);
+}
+
+#sp-all:checked ~ .scene .couple-gold {
+  --wing-fill: url(#wing-grad-gold);
+  --wing-edge: #1f1404;
+  --wing-vein: rgba(48, 28, 4, 0.78);
+  --wing-glow: rgba(255, 224, 72, 0.46);
+}
+
+#sp-all:checked ~ .scene .couple-crimson {
+  --wing-fill: url(#wing-grad-crimson);
+  --wing-edge: #190509;
+  --wing-vein: rgba(34, 4, 10, 0.86);
+  --wing-glow: rgba(255, 62, 92, 0.46);
+}
+
+#sp-all:checked ~ .scene .couple-opal {
+  --wing-fill: url(#wing-grad-opal);
+  --wing-edge: #06181c;
+  --wing-vein: rgba(8, 34, 42, 0.76);
+  --wing-glow: rgba(64, 240, 228, 0.44);
+}
+
+/* Single-species override modes */
+#sp-monarch:checked ~ .scene {
+  --wing-core: #ffcf56;
+  --wing-mid: #f7720a;
+  --wing-deep: #b83200;
+  --wing-edge: #110b08;
+  --wing-vein: rgba(16, 9, 5, 0.92);
+  --wing-glow: rgba(255, 138, 28, 0.38);
+  --spot-color: rgba(255, 250, 240, 0.96);
+  --body-color: #17110d;
+  --body-highlight: #47372d;
+}
+
+#sp-sakura:checked ~ .scene {
+  --wing-core: #ffe6f3;
+  --wing-mid: #f45ca2;
+  --wing-deep: #8c1756;
+  --wing-edge: #1d0815;
+  --wing-vein: rgba(45, 10, 28, 0.72);
+  --wing-glow: rgba(255, 120, 185, 0.42);
+  --spot-color: rgba(255, 250, 253, 0.96);
+  --body-color: #200d18;
+  --body-highlight: #522940;
+}
+
+#sp-emerald:checked ~ .scene {
+  --wing-core: #b2ff8a;
+  --wing-mid: #16b876;
+  --wing-deep: #074438;
+  --wing-edge: #07110f;
+  --wing-vein: rgba(6, 20, 16, 0.8);
+  --wing-glow: rgba(50, 225, 150, 0.38);
+  --spot-color: rgba(236, 255, 244, 0.92);
+  --body-color: #0b1714;
+  --body-highlight: #2a4a41;
+}
+
+/* Sky Mood: Golden Hour */
+#mood-golden:checked ~ .scene {
+  --sky-top: #1d2d5c;
+  --sky-mid: #5d4e7d;
+  --sky-low: #cc7069;
+  --sky-horizon: #f8b86b;
+  --orb-color: #fff2be;
+  --orb-glow: rgba(255, 198, 102, 0.52);
+  --ray-color: rgba(255, 220, 150, 0.14);
+  --hill-far: #4e3b5c;
+  --hill-mid: #312440;
+  --hill-near: #1a1529;
+  --foliage-color: #120e1e;
+  --particle-color: #fff4b8;
+}
+
+/* Speed: Brisk */
+#speed-brisk:checked ~ .scene {
+  --flap-speed: 0.19s;
+  --flight-speed: 9s;
+}
+
+/* Play / Pause Toggle */
+#toggle-pause:checked ~ .scene {
+  --play-state: paused;
+}
+
+/* Active Pill Highlight */
+#sp-all:checked ~ .scene label[for="sp-all"],
+#sp-morpho:checked ~ .scene label[for="sp-morpho"],
+#sp-monarch:checked ~ .scene label[for="sp-monarch"],
+#sp-sakura:checked ~ .scene label[for="sp-sakura"],
+#sp-emerald:checked ~ .scene label[for="sp-emerald"],
+#mood-twilight:checked ~ .scene label[for="mood-twilight"],
+#mood-golden:checked ~ .scene label[for="mood-golden"],
+#speed-gentle:checked ~ .scene label[for="speed-gentle"],
+#speed-brisk:checked ~ .scene label[for="speed-brisk"],
+#toggle-pause:checked ~ .scene label[for="toggle-pause"] {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.62);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.18);
+}
+
+#toggle-pause:checked ~ .scene label[for="toggle-pause"] .label-pause {
+  display: none;
+}
+
+#toggle-pause:not(:checked) ~ .scene label[for="toggle-pause"] .label-play {
+  display: none;
+}
+
+/* =========================================================
+   3. ATMOSPHERIC SKY, LIGHT RAYS & BOTANICAL MEADOW
+   ========================================================= */
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--sky-top) 0%,
+    var(--sky-mid) 38%,
+    var(--sky-low) 73%,
+    var(--sky-horizon) 100%
+  );
+  transition: background 0.8s ease;
+}
+
+.light-rays {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 195deg at 86% 14%,
+    transparent 0deg,
+    var(--ray-color) 14deg,
+    transparent 28deg,
+    var(--ray-color) 42deg,
+    transparent 56deg,
+    var(--ray-color) 70deg,
+    transparent 88deg
+  );
+  filter: blur(20px);
+  opacity: 0.9;
+}
+
+.celestial-orb {
+  position: absolute;
+  top: 10%;
+  right: 12%;
+  width: clamp(68px, 9.5vw, 112px);
+  height: clamp(68px, 9.5vw, 112px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, var(--orb-color) 58%, transparent 100%);
+  box-shadow:
+    0 0 42px 14px var(--orb-glow),
+    0 0 115px 40px var(--orb-glow);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.82), transparent),
+    radial-gradient(1.5px 1.5px at 26% 11%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(2px 2px at 42% 21%, rgba(255, 255, 255, 0.72), transparent),
+    radial-gradient(1.5px 1.5px at 59% 13%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(2px 2px at 74% 26%, rgba(255, 255, 255, 0.58), transparent),
+    radial-gradient(1.5px 1.5px at 88% 12%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 19% 35%, rgba(255, 255, 255, 0.48), transparent),
+    radial-gradient(2px 2px at 52% 7%, rgba(255, 255, 255, 0.64), transparent);
+  animation: twinkle 5.5s ease-in-out infinite alternate;
+  animation-play-state: var(--play-state);
+}
+
+@keyframes twinkle {
+  0%   { opacity: 0.4; }
+  100% { opacity: 0.95; }
+}
+
+.firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--particle-color);
+  box-shadow: 0 0 12px 3px var(--particle-color);
+  opacity: 0;
+  pointer-events: none;
+  animation: float-sparkle 9s ease-in-out infinite;
+  animation-play-state: var(--play-state);
+}
+
+.firefly:nth-child(1) { left: 12%; top: 70%; animation-delay: 0s;   animation-duration: 8.5s; }
+.firefly:nth-child(2) { left: 28%; top: 58%; animation-delay: 1.8s; animation-duration: 10.5s; }
+.firefly:nth-child(3) { left: 46%; top: 74%; animation-delay: 3.1s; animation-duration: 7.8s; }
+.firefly:nth-child(4) { left: 64%; top: 61%; animation-delay: 0.9s; animation-duration: 11.2s; }
+.firefly:nth-child(5) { left: 82%; top: 67%; animation-delay: 4.2s; animation-duration: 9.2s; }
+.firefly:nth-child(6) { left: 21%; top: 43%; animation-delay: 2.6s; animation-duration: 12s; }
+.firefly:nth-child(7) { left: 74%; top: 44%; animation-delay: 5.1s; animation-duration: 8.8s; }
+.firefly:nth-child(8) { left: 39%; top: 64%; animation-delay: 6.2s; animation-duration: 9.6s; }
+.firefly:nth-child(9) { left: 90%; top: 55%; animation-delay: 1.3s; animation-duration: 10.8s; }
+
+@keyframes float-sparkle {
+  0%   { transform: translate(0, 0) scale(0.45); opacity: 0; }
+  25%  { opacity: 0.85; }
+  55%  { transform: translate(24px, -42px) scale(1); opacity: 0.9; }
+  85%  { opacity: 0.35; }
+  100% { transform: translate(-14px, -78px) scale(0.35); opacity: 0; }
+}
+
+.meadow {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 30%;
+  pointer-events: none;
+}
+
+.hill {
+  position: absolute;
+  bottom: -8%;
+  border-radius: 50% 50% 0 0;
+  transition: background 0.8s ease;
+}
+
+.hill-far {
+  left: -12%;
+  width: 72%;
+  height: 92%;
+  background: var(--hill-far);
+}
+
+.hill-mid {
+  right: -14%;
+  width: 78%;
+  height: 82%;
+  background: var(--hill-mid);
+}
+
+.hill-near {
+  left: -10%;
+  width: 120%;
+  height: 58%;
+  background: var(--hill-near);
+}
+
+.foliage-layer {
+  position: absolute;
+  bottom: 0;
+  left: -3%;
+  width: 106%;
+  height: 150px;
+  fill: var(--foliage-color);
+  transform-origin: bottom center;
+  animation: breeze-sway 6.5s ease-in-out infinite alternate;
+  animation-play-state: var(--play-state);
+  transition: fill 0.8s ease;
+}
+
+@keyframes breeze-sway {
+  0%   { transform: skewX(-2deg) translateX(-4px); }
+  100% { transform: skewX(2.2deg) translateX(5px); }
+}
+
+/* =========================================================
+   4. 3D BUTTERFLY COUPLES STAGE (8 PAIRS = 16 BUTTERFLIES)
+   ========================================================= */
+.sky-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1150px;
+  pointer-events: none;
+}
+
+.couple-flight {
+  position: absolute;
+  transform-style: preserve-3d;
+  animation-play-state: var(--play-state);
+}
+
+.couple-morpho {
+  top: 45%;
+  left: 52%;
+  z-index: 12;
+  animation: flight-hero var(--flight-speed) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation-play-state: var(--play-state);
+}
+
+.couple-monarch {
+  top: 50%;
+  left: 22%;
+  z-index: 10;
+  animation: flight-left calc(var(--flight-speed) * 1.18) ease-in-out infinite;
+  animation-delay: -3.5s;
+  animation-play-state: var(--play-state);
+}
+
+.couple-sakura {
+  top: 25%;
+  left: 39%;
+  z-index: 7;
+  opacity: 0.92;
+  animation: flight-upper calc(var(--flight-speed) * 1.32) ease-in-out infinite;
+  animation-delay: -6.2s;
+  animation-play-state: var(--play-state);
+}
+
+.couple-emerald {
+  top: 57%;
+  left: 77%;
+  z-index: 9;
+  opacity: 0.92;
+  animation: flight-right calc(var(--flight-speed) * 1.24) ease-in-out infinite;
+  animation-delay: -9.4s;
+  animation-play-state: var(--play-state);
+}
+
+.couple-violet {
+  top: 26%;
+  left: 72%;
+  z-index: 6;
+  opacity: 0.86;
+  animation: flight-distant calc(var(--flight-speed) * 1.48) ease-in-out infinite;
+  animation-delay: -11.5s;
+  animation-play-state: var(--play-state);
+}
+
+.couple-gold {
+  top: 27%;
+  left: 16%;
+  z-index: 8;
+  opacity: 0.9;
+  animation: flight-upper-left calc(var(--flight-speed) * 1.26) ease-in-out infinite;
+  animation-delay: -2.1s;
+  animation-play-state: var(--play-state);
+}
+
+.couple-crimson {
+  top: 66%;
+  left: 40%;
+  z-index: 11;
+  opacity: 0.94;
+  animation: flight-lower-mid calc(var(--flight-speed) * 1.16) ease-in-out infinite;
+  animation-delay: -7.8s;
+  animation-play-state: var(--play-state);
+}
+
+.couple-opal {
+  top: 17%;
+  left: 56%;
+  z-index: 4;
+  opacity: 0.78;
+  filter: blur(0.45px);
+  animation: flight-far-top calc(var(--flight-speed) * 1.56) ease-in-out infinite;
+  animation-delay: -13.2s;
+  animation-play-state: var(--play-state);
+}
+
+.partner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+}
+
+.partner-a {
+  animation: dance-a 4.8s ease-in-out infinite alternate;
+  animation-play-state: var(--play-state);
+}
+
+.partner-b {
+  animation: dance-b 4.8s ease-in-out infinite alternate;
+  animation-play-state: var(--play-state);
+}
+
+.partner-b .butterfly {
+  scale: 0.82;
+  animation-delay: -0.11s;
+}
+
+.partner-b .forewing-plate,
+.partner-b .hindwing-plate {
+  animation-delay: -0.11s;
+}
+
+.couple-monarch .partner-a .butterfly { scale: 0.82; }
+.couple-monarch .partner-b .butterfly { scale: 0.68; }
+
+.couple-sakura .partner-a .butterfly  { scale: 0.68; }
+.couple-sakura .partner-b .butterfly  { scale: 0.56; }
+
+.couple-emerald .partner-a .butterfly { scale: 0.76; }
+.couple-emerald .partner-b .butterfly { scale: 0.63; }
+
+.couple-violet .partner-a .butterfly  { scale: 0.58; }
+.couple-violet .partner-b .butterfly  { scale: 0.48; }
+
+.couple-gold .partner-a .butterfly    { scale: 0.66; }
+.couple-gold .partner-b .butterfly    { scale: 0.55; }
+
+.couple-crimson .partner-a .butterfly { scale: 0.74; }
+.couple-crimson .partner-b .butterfly { scale: 0.61; }
+
+.couple-opal .partner-a .butterfly    { scale: 0.48; }
+.couple-opal .partner-b .butterfly    { scale: 0.40; }
+
+@keyframes dance-a {
+  0%   { transform: translate3d(-40px, -16px, 16px) rotateZ(-8deg); }
+  50%  { transform: translate3d(-22px, 11px, 26px) rotateZ(6deg); }
+  100% { transform: translate3d(-44px, -6px, 8px) rotateZ(-4deg); }
+}
+
+@keyframes dance-b {
+  0%   { transform: translate3d(40px, 18px, -12px) rotateZ(10deg); }
+  50%  { transform: translate3d(24px, -13px, 4px) rotateZ(-8deg); }
+  100% { transform: translate3d(48px, 10px, -6px) rotateZ(6deg); }
+}
+
+@keyframes flight-hero {
+  0%   { transform: translate3d(-145px, 22px, 0px) rotateZ(-12deg) rotateY(14deg); }
+  25%  { transform: translate3d(42px, -48px, 65px) rotateZ(12deg) rotateY(-8deg); }
+  50%  { transform: translate3d(150px, 16px, 15px) rotateZ(16deg) rotateY(-16deg); }
+  75%  { transform: translate3d(-18px, 42px, 40px) rotateZ(-14deg) rotateY(12deg); }
+  100% { transform: translate3d(-145px, 22px, 0px) rotateZ(-12deg) rotateY(14deg); }
+}
+
+@keyframes flight-left {
+  0%   { transform: translate3d(-65px, 14px, -20px) rotateZ(-10deg); }
+  33%  { transform: translate3d(90px, -44px, 25px) rotateZ(14deg); }
+  66%  { transform: translate3d(24px, 40px, -35px) rotateZ(-12deg); }
+  100% { transform: translate3d(-65px, 14px, -20px) rotateZ(-10deg); }
+}
+
+@keyframes flight-upper {
+  0%   { transform: translate3d(-85px, -12px, -70px) rotateZ(-12deg); }
+  38%  { transform: translate3d(105px, 24px, -25px) rotateZ(15deg); }
+  72%  { transform: translate3d(16px, -38px, -85px) rotateZ(-8deg); }
+  100% { transform: translate3d(-85px, -12px, -70px) rotateZ(-12deg); }
+}
+
+@keyframes flight-right {
+  0%   { transform: translate3d(65px, -16px, -30px) rotateZ(12deg); }
+  35%  { transform: translate3d(-90px, 22px, 15px) rotateZ(-14deg); }
+  70%  { transform: translate3d(-14px, -44px, -45px) rotateZ(10deg); }
+  100% { transform: translate3d(65px, -16px, -30px) rotateZ(12deg); }
+}
+
+@keyframes flight-distant {
+  0%   { transform: translate3d(58px, -14px, -120px) rotateZ(14deg); }
+  42%  { transform: translate3d(-88px, 26px, -70px) rotateZ(-15deg); }
+  78%  { transform: translate3d(-10px, -32px, -110px) rotateZ(8deg); }
+  100% { transform: translate3d(58px, -14px, -120px) rotateZ(14deg); }
+}
+
+@keyframes flight-upper-left {
+  0%   { transform: translate3d(-55px, 18px, -60px) rotateZ(-14deg); }
+  36%  { transform: translate3d(88px, -26px, -20px) rotateZ(12deg); }
+  70%  { transform: translate3d(34px, 34px, -75px) rotateZ(-10deg); }
+  100% { transform: translate3d(-55px, 18px, -60px) rotateZ(-14deg); }
+}
+
+@keyframes flight-lower-mid {
+  0%   { transform: translate3d(-95px, -10px, 10px) rotateZ(-10deg); }
+  35%  { transform: translate3d(78px, 28px, 35px) rotateZ(14deg); }
+  68%  { transform: translate3d(20px, -38px, -10px) rotateZ(-12deg); }
+  100% { transform: translate3d(-95px, -10px, 10px) rotateZ(-10deg); }
+}
+
+@keyframes flight-far-top {
+  0%   { transform: translate3d(-75px, 12px, -150px) rotateZ(-10deg); }
+  45%  { transform: translate3d(82px, -22px, -110px) rotateZ(12deg); }
+  80%  { transform: translate3d(10px, 24px, -140px) rotateZ(-8deg); }
+  100% { transform: translate3d(-75px, 12px, -150px) rotateZ(-10deg); }
+}
+
+/* =========================================================
+   5. REALISTIC 3D BUTTERFLY ANATOMY & FLEXIBLE WINGBEATS
+   ========================================================= */
+.butterfly {
+  position: relative;
+  width: 196px;
+  height: 164px;
+  margin-left: -98px;
+  margin-top: -82px;
+  transform-style: preserve-3d;
+  transform: rotateX(52deg) rotateY(-12deg) rotateZ(-10deg);
+  animation: bob-with-flap var(--flap-speed) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  animation-play-state: var(--play-state);
+}
+
+.couple-monarch .butterfly { --flap-speed: 0.30s; }
+.couple-sakura .butterfly  { --flap-speed: 0.27s; }
+.couple-emerald .butterfly { --flap-speed: 0.29s; }
+.couple-violet .butterfly  { --flap-speed: 0.25s; }
+.couple-gold .butterfly    { --flap-speed: 0.28s; }
+.couple-crimson .butterfly { --flap-speed: 0.31s; }
+.couple-opal .butterfly    { --flap-speed: 0.24s; }
+
+@keyframes bob-with-flap {
+  0%   { transform: rotateX(56deg) rotateY(-10deg) rotateZ(-8deg) translateY(8px); }
+  100% { transform: rotateX(46deg) rotateY(-15deg) rotateZ(-13deg) translateY(-10px); }
+}
+
+.butterfly-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 155px;
+  height: 155px;
+  transform: translate(-50%, -50%) translateZ(-16px);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--wing-glow) 0%, transparent 72%);
+  filter: blur(13px);
+  opacity: 0.65;
+}
+
+.butterfly-body {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 108px;
+  transform: translate(-50%, -50%) translateZ(3px);
+  z-index: 6;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+}
+
+.wing-side {
+  position: absolute;
+  top: 0;
+  width: 98px;
+  height: 164px;
+  transform-style: preserve-3d;
+}
+
+.wing-side.left  { right: 50%; }
+.wing-side.right { left: 50%; }
+
+.wing-plate {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.wing-side.left .wing-plate  { transform-origin: right 48%; }
+.wing-side.right .wing-plate { transform-origin: left 48%; }
+
+.wing-side.left .forewing-plate {
+  z-index: 4;
+  animation: flap-left-fore var(--flap-speed) cubic-bezier(0.38, 0.04, 0.58, 0.96) infinite alternate;
+  animation-play-state: var(--play-state);
+}
+
+.wing-side.right .forewing-plate {
+  z-index: 4;
+  animation: flap-right-fore var(--flap-speed) cubic-bezier(0.38, 0.04, 0.58, 0.96) infinite alternate;
+  animation-play-state: var(--play-state);
+}
+
+.wing-side.left .hindwing-plate {
+  z-index: 2;
+  animation: flap-left-hind var(--flap-speed) cubic-bezier(0.38, 0.04, 0.58, 0.96) infinite alternate;
+  animation-delay: -0.045s;
+  animation-play-state: var(--play-state);
+}
+
+.wing-side.right .hindwing-plate {
+  z-index: 2;
+  animation: flap-right-hind var(--flap-speed) cubic-bezier(0.38, 0.04, 0.58, 0.96) infinite alternate;
+  animation-delay: -0.045s;
+  animation-play-state: var(--play-state);
+}
+
+@keyframes flap-left-fore {
+  0%   { transform: rotateY(80deg) rotateZ(-5deg) rotateX(4deg); filter: brightness(0.76); }
+  55%  { filter: brightness(1.18); }
+  100% { transform: rotateY(-46deg) rotateZ(4deg) rotateX(-3deg); filter: brightness(1.04); }
+}
+
+@keyframes flap-right-fore {
+  0%   { transform: rotateY(-80deg) rotateZ(5deg) rotateX(4deg); filter: brightness(0.76); }
+  55%  { filter: brightness(1.18); }
+  100% { transform: rotateY(46deg) rotateZ(-4deg) rotateX(-3deg); filter: brightness(1.04); }
+}
+
+@keyframes flap-left-hind {
+  0%   { transform: rotateY(74deg) rotateZ(-3deg); filter: brightness(0.74); }
+  55%  { filter: brightness(1.14); }
+  100% { transform: rotateY(-42deg) rotateZ(3deg); filter: brightness(1); }
+}
+
+@keyframes flap-right-hind {
+  0%   { transform: rotateY(-74deg) rotateZ(3deg); filter: brightness(0.74); }
+  55%  { filter: brightness(1.14); }
+  100% { transform: rotateY(42deg) rotateZ(-3deg); filter: brightness(1); }
+}
+
+.wing-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px var(--wing-glow));
+}
+
+.wing-side.right .wing-svg {
+  transform: scaleX(-1);
+}
+
+.wing-fill {
+  fill: var(--wing-fill);
+  stroke: var(--wing-edge);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.wing-border {
+  fill: none;
+  stroke: var(--wing-edge);
+  stroke-width: 6.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.94;
+}
+
+.wing-veins {
+  fill: none;
+  stroke: var(--wing-vein);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+}
+
+.wing-sheen {
+  fill: url(#iridescent-sheen);
+  opacity: 0.42;
+  mix-blend-mode: screen;
+}
+
+.wing-dots {
+  fill: var(--spot-color);
+  opacity: 0.94;
+}
+
+/* =========================================================
+   6. MEADOW INSECTS (DRAGONFLIES, BUMBLEBEES & LADYBUGS)
+   ========================================================= */
+.insect {
+  position: absolute;
+  pointer-events: none;
+  z-index: 9;
+  animation-play-state: var(--play-state);
+}
+
+.dragonfly-wrap {
+  width: 86px;
+  height: 62px;
+  filter: drop-shadow(0 0 8px rgba(80, 240, 255, 0.45));
+}
+
+.dragonfly-1 {
+  top: 38%;
+  left: 12%;
+  animation: dragonfly-dart-a calc(var(--flight-speed) * 0.9) ease-in-out infinite;
+  animation-play-state: var(--play-state);
+}
+
+.dragonfly-2 {
+  top: 70%;
+  left: 66%;
+  scale: 0.82;
+  animation: dragonfly-dart-b calc(var(--flight-speed) * 1.05) ease-in-out infinite;
+  animation-delay: -5s;
+  animation-play-state: var(--play-state);
+}
+
+.df-wing {
+  transform-origin: 43px 26px;
+  animation: buzz-wing 0.065s ease-in-out infinite alternate;
+  animation-play-state: var(--play-state);
+}
+
+@keyframes buzz-wing {
+  0%   { transform: scaleY(1) rotate(0deg); opacity: 0.85; }
+  100% { transform: scaleY(0.32) rotate(4deg); opacity: 0.45; }
+}
+
+@keyframes dragonfly-dart-a {
+  0%   { transform: translate3d(-40px, 10px, 0) rotate(12deg); }
+  22%  { transform: translate3d(160px, -24px, 0) rotate(6deg); }
+  34%  { transform: translate3d(168px, -18px, 0) rotate(2deg); }
+  62%  { transform: translate3d(340px, 32px, 0) rotate(18deg); }
+  74%  { transform: translate3d(330px, 28px, 0) rotate(-14deg); }
+  100% { transform: translate3d(-40px, 10px, 0) rotate(12deg); }
+}
+
+@keyframes dragonfly-dart-b {
+  0%   { transform: translate3d(60px, 0px, 0) scaleX(-1) rotate(10deg); }
+  28%  { transform: translate3d(-140px, -34px, 0) scaleX(-1) rotate(4deg); }
+  40%  { transform: translate3d(-146px, -28px, 0) scaleX(-1) rotate(-4deg); }
+  72%  { transform: translate3d(-30px, 22px, 0) scaleX(-1) rotate(14deg); }
+  100% { transform: translate3d(60px, 0px, 0) scaleX(-1) rotate(10deg); }
+}
+
+.bee-wrap {
+  width: 44px;
+  height: 36px;
+  filter: drop-shadow(0 0 6px rgba(255, 212, 64, 0.42));
+}
+
+.bee-1 {
+  top: 74%;
+  left: 20%;
+  animation: bee-bob-a calc(var(--flight-speed) * 0.85) ease-in-out infinite;
+  animation-play-state: var(--play-state);
+}
+
+.bee-2 {
+  top: 67%;
+  left: 82%;
+  scale: 0.88;
+  animation: bee-bob-b calc(var(--flight-speed) * 0.95) ease-in-out infinite;
+  animation-delay: -3.2s;
+  animation-play-state: var(--play-state);
+}
+
+.bee-wing {
+  transform-origin: 22px 15px;
+  animation: buzz-wing 0.055s ease-in-out infinite alternate;
+  animation-play-state: var(--play-state);
+}
+
+@keyframes bee-bob-a {
+  0%   { transform: translate3d(0px, 0px, 0) rotate(-6deg); }
+  20%  { transform: translate3d(75px, -22px, 0) rotate(8deg); }
+  45%  { transform: translate3d(155px, 10px, 0) rotate(-8deg); }
+  70%  { transform: translate3d(90px, -16px, 0) scaleX(-1) rotate(6deg); }
+  100% { transform: translate3d(0px, 0px, 0) rotate(-6deg); }
+}
+
+@keyframes bee-bob-b {
+  0%   { transform: translate3d(0px, 0px, 0) scaleX(-1) rotate(-5deg); }
+  25%  { transform: translate3d(-85px, -26px, 0) scaleX(-1) rotate(10deg); }
+  55%  { transform: translate3d(-150px, 14px, 0) scaleX(-1) rotate(-6deg); }
+  80%  { transform: translate3d(-65px, -12px, 0) rotate(8deg); }
+  100% { transform: translate3d(0px, 0px, 0) scaleX(-1) rotate(-5deg); }
+}
+
+.ladybug-wrap {
+  width: 34px;
+  height: 30px;
+  filter: drop-shadow(0 0 6px rgba(255, 70, 70, 0.4));
+}
+
+.ladybug-1 {
+  top: 62%;
+  left: 56%;
+  animation: ladybug-glide-a calc(var(--flight-speed) * 1.1) ease-in-out infinite;
+  animation-play-state: var(--play-state);
+}
+
+.ladybug-2 {
+  top: 76%;
+  left: 48%;
+  scale: 0.85;
+  animation: ladybug-glide-b calc(var(--flight-speed) * 1.2) ease-in-out infinite;
+  animation-delay: -6.5s;
+  animation-play-state: var(--play-state);
+}
+
+.lb-wing {
+  transform-origin: 17px 14px;
+  animation: buzz-wing 0.08s ease-in-out infinite alternate;
+  animation-play-state: var(--play-state);
+}
+
+@keyframes ladybug-glide-a {
+  0%   { transform: translate3d(-45px, 12px, 0) rotate(-14deg); }
+  35%  { transform: translate3d(65px, -28px, 0) rotate(12deg); }
+  70%  { transform: translate3d(20px, 18px, 0) rotate(-10deg); }
+  100% { transform: translate3d(-45px, 12px, 0) rotate(-14deg); }
+}
+
+@keyframes ladybug-glide-b {
+  0%   { transform: translate3d(40px, -8px, 0) rotate(10deg); }
+  40%  { transform: translate3d(-75px, -24px, 0) rotate(-14deg); }
+  75%  { transform: translate3d(-15px, 14px, 0) rotate(8deg); }
+  100% { transform: translate3d(40px, -8px, 0) rotate(10deg); }
+}
+
+/* =========================================================
+   7. HEADER BADGE & PURE-CSS INTERACTIVE CONTROL DOCK
+   ========================================================= */
+.header-badge {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.header-badge h1 {
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.48);
+}
+
+.header-badge p {
+  font-size: 0.78rem;
+  color: rgba(241, 245, 249, 0.78);
+  margin-top: 2px;
+}
+
+.controls-dock {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  width: fit-content;
+  max-width: 94vw;
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: rgba(10, 14, 34, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.group-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.68);
+  margin-right: 2px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(241, 245, 249, 0.86);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.swatch-all     { background: conic-gradient(#3bf2ff, #f7720a, #f45ca2, #16b876, #b96eff, #ffcf26, #e61938, #3bf2ff); }
+.swatch-morpho  { background: linear-gradient(135deg, #3bf2ff, #0e66ff); }
+.swatch-monarch { background: linear-gradient(135deg, #ffcf56, #f7720a); }
+.swatch-sakura  { background: linear-gradient(135deg, #ffe6f3, #f45ca2); }
+.swatch-emerald { background: linear-gradient(135deg, #b2ff8a, #16b876); }
+
+@media (max-width: 600px) {
+  .couple-morpho .partner-a .butterfly  { scale: 0.68; }
+  .couple-morpho .partner-b .butterfly  { scale: 0.56; }
+  .couple-monarch .partner-a .butterfly { scale: 0.58; }
+  .couple-monarch .partner-b .butterfly { scale: 0.48; }
+  .couple-sakura .partner-a .butterfly  { scale: 0.52; }
+  .couple-sakura .partner-b .butterfly  { scale: 0.42; }
+  .couple-emerald .partner-a .butterfly { scale: 0.56; }
+  .couple-emerald .partner-b .butterfly { scale: 0.46; }
+  .couple-violet .partner-a .butterfly  { scale: 0.44; }
+  .couple-violet .partner-b .butterfly  { scale: 0.36; }
+  .couple-gold .partner-a .butterfly    { scale: 0.50; }
+  .couple-gold .partner-b .butterfly    { scale: 0.40; }
+  .couple-crimson .partner-a .butterfly { scale: 0.54; }
+  .couple-crimson .partner-b .butterfly { scale: 0.44; }
+  .couple-opal .partner-a .butterfly    { scale: 0.38; }
+  .couple-opal .partner-b .butterfly    { scale: 0.32; }
+
+  .controls-dock {
+    bottom: 12px;
+    padding: 8px 12px;
+    gap: 6px 10px;
+  }
+  .pill {
+    padding: 5px 9px;
+    font-size: 0.74rem;
+  }
+}
